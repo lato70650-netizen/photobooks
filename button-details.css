@@ -40,7 +40,7 @@
 /* A more saturated green from the Anyutka palette, with light lettering. */
 .site-header { position: sticky; top: 0; z-index: 20; background: #327567; border-bottom-color: #286558; }
 section[id] { scroll-margin-top: 100px; }
-@media (max-width: 780px) { section[id] { scroll-margin-top: 176px; } }
+@media (max-width: 780px) { section[id] { scroll-margin-top: 76px; } }
 .site-header .wordmark { color: #fff; }
 .site-header .header-inner nav { color: #fff; }
 .site-header .header-inner nav { gap: 10px; }
@@ -61,19 +61,37 @@ section[id] { scroll-margin-top: 100px; }
 .site-header a:focus-visible { outline-color: #fff; }
 .site-header .header-inner nav .nav-contact { display: none; }
 @media (max-width: 780px) {
-  .site-header .header-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 12px; }
-  .site-header .wordmark { grid-column: 1; grid-row: 1; justify-self: center; font-size: 19px; gap: 7px; }
+  .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: calc(100% - 20px);
+    min-height: 52px;
+    gap: 6px;
+    padding-block: 8px;
+  }
+  .site-header .wordmark { flex-shrink: 0; font-size: clamp(.8125rem, 3.8vw, 1.125rem); gap: 4px; }
+  .site-header .logo-book { width: 18px; height: 16px; }
+  .site-header .logo-book::before,
+  .site-header .logo-book::after { width: 8px; height: 12px; top: 2px; }
   .site-header .header-contact { display: none; }
   .site-header .header-inner nav {
-    grid-column: 1;
-    grid-row: 2;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 1vw, 8px);
   }
-  .site-header .header-inner nav a { min-height: 44px; padding-inline: 12px; font-size: .875rem; }
+  .site-header .header-inner nav a {
+    min-height: 36px;
+    padding-inline: clamp(4px, 1.3vw, 8px);
+    font-size: clamp(.75rem, 2.8vw, .875rem);
+  }
   .site-header .header-inner nav .nav-contact { display: inline-flex; }
-  .site-header .nav-process { display: inline-flex; }
+  .site-header .header-inner nav .nav-process { display: none; }
+}
+@media (max-width: 360px) {
+  .site-header .logo-book { display: none; }
 }
 
 /* Book selection beneath the featured spread. */
