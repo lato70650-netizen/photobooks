@@ -2,11 +2,18 @@
   const selector = '.showcase-illustrated .showcase-book, .book-stage';
   const reduceGlowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function showLight(card, x, y) {
+  function showLight(card, x, y, isTouch = false) {
     const box = card.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const glowX = reduceGlowMotion.matches ? box.width / 2 : x - box.left;
-    const glowY = reduceGlowMotion.matches ? box.height / 2 : y - box.top;
+    let glowX = reduceGlowMotion.matches ? box.width / 2 : x - box.left;
+    let glowY = reduceGlowMotion.matches ? box.height / 2 : y - box.top;
+    if (isTouch && !reduceGlowMotion.matches) {
+      // Keep the small reflection visible beside the fingertip, inside the card.
+      glowX += glowX + 24 <= box.width - 44 ? 24 : -24;
+      glowY += glowY >= 48 ? -28 : 28;
+      glowX = Math.max(44, Math.min(box.width - 44, glowX));
+      glowY = Math.max(20, Math.min(box.height - 20, glowY));
+    }
     card.style.setProperty('--glow-x', `${Math.max(0, Math.min(box.width, glowX))}px`);
     card.style.setProperty('--glow-y', `${Math.max(0, Math.min(box.height, glowY))}px`);
     card.classList.add('is-glowing');
@@ -45,7 +52,7 @@
     const card = document.elementFromPoint(clientX, clientY)?.closest(selector);
     if (card !== touchCard) touchCard?.classList.remove('is-glowing');
     touchCard = card;
-    if (card) showLight(card, clientX, clientY);
+    if (card) showLight(card, clientX, clientY, true);
   }
 
   // Passive touch events keep arriving during native scrolling, after pointercancel.

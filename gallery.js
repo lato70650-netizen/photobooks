@@ -132,18 +132,7 @@ function showFrame(container, frame, direction, animate = true, duration = 270) 
 function setupFeatured(featuredOpen) {
   const featuredTitle = document.querySelector("#featured-title");
   const featuredIndex = document.querySelector("#featured-index");
-  const bookStage = featuredOpen.parentElement;
   const featuredChoices = document.querySelectorAll("[data-featured-book]");
-
-  bookStage.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || reducedMotion.matches) return;
-    const bounds = bookStage.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    bookStage.style.setProperty("--light-x", `${(event.clientX - bounds.left) / bounds.width * 100}%`);
-    bookStage.style.setProperty("--light-y", `${(event.clientY - bounds.top) / bounds.height * 100}%`);
-    bookStage.classList.add("is-lit");
-  });
-  bookStage.addEventListener("pointerleave", () => bookStage.classList.remove("is-lit"));
   let featuredShown = { key: "timosha", index: 0 };
   let featuredTarget = featuredShown;
 

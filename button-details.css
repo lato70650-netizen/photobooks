@@ -135,46 +135,42 @@ section[id] { scroll-margin-top: 100px; }
   color: inherit;
 }
 
-/* Thin artwork frames and a quiet reflection, following the SIM course. */
+/* A tight frame glow and a small reflection that responds at once. */
 .book-stage,
 .showcase-illustrated .showcase-book {
   position: relative;
   isolation: isolate;
   border: 1px solid rgba(89, 68, 66, .22);
-  transition: border-color 550ms ease-out, box-shadow 550ms ease-out;
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
 }
 .book-stage::after,
 .showcase-illustrated .showcase-book::after {
   content: "";
   position: absolute;
   z-index: 2;
-  inset: 0;
-  border-radius: inherit;
+  left: var(--glow-x, 50%);
+  top: var(--glow-y, 50%);
+  width: 84px;
+  height: 30px;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  border-radius: 50%;
   pointer-events: none;
-  background:
-    radial-gradient(circle 112px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(236,253,255,.46), rgba(132,224,255,.21) 38%, transparent 100%),
-    linear-gradient(115deg, transparent 28%, rgba(255,255,255,.08) 47%, transparent 65%);
+  background: radial-gradient(ellipse, rgba(255,255,255,.68), rgba(235,251,253,.42) 24%, rgba(140,211,221,.24) 48%, transparent 100%);
   opacity: 0;
-  transition: opacity 550ms ease-out;
+  transition: opacity 140ms ease-out;
 }
 .book-stage.is-glowing,
 .book-stage:has(:focus-visible),
 .showcase-illustrated .showcase-book.is-glowing,
 .showcase-illustrated .showcase-book:has(:focus-visible) {
   border-color: rgba(50,117,103,.65);
-  box-shadow: 0 0 16px rgba(50,117,103,.18), 0 6px 18px rgba(40,72,61,.09);
-  transition-duration: 180ms;
+  box-shadow: 0 0 6px rgba(50,117,103,.22);
+  transition-duration: 0s;
 }
 .book-stage.is-glowing::after,
 .book-stage:has(:focus-visible)::after,
 .showcase-illustrated .showcase-book.is-glowing::after,
-.showcase-illustrated .showcase-book:has(:focus-visible)::after { opacity: .72; transition-duration: 140ms; }
-@media (hover: hover) {
-  .book-stage:hover {
-    border-color: rgba(50,117,103,.65);
-    box-shadow: 0 0 16px rgba(50,117,103,.18), 0 6px 18px rgba(40,72,61,.09);
-  }
-}
+.showcase-illustrated .showcase-book:has(:focus-visible)::after { opacity: .9; transition-duration: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .book-stage, .book-stage::after,
   .showcase-illustrated .showcase-book,
