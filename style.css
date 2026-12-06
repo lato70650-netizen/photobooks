@@ -64,12 +64,13 @@ section[id] { scroll-margin-top: 25px; }
   display: grid;
   width: min(100% - 104px, 1408px);
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: "book copy";
   align-items: center;
   gap: clamp(32px, 4vw, 66px);
   padding-top: clamp(38px, 4.7vw, 70px);
   padding-bottom: clamp(54px, 6.2vw, 94px);
 }
-.hero-copy { min-width: 0; padding-bottom: 42px; }
+.hero-copy { grid-area: copy; min-width: 0; padding-bottom: 42px; }
 .hero h1 { font-size: clamp(39px, 4.6vw, 73px); font-weight: 600; line-height: 1.035; letter-spacing: -.039em; }
 .hero h1 span, .hero h1 em { display: block; }
 .hero h1 em { color: var(--hero-accent); font-weight: 500; }
@@ -81,7 +82,7 @@ section[id] { scroll-margin-top: 25px; }
 .hero .button-primary { min-height: 52px; padding-inline: 20px; background: var(--hero-accent); font-size: 14px; }
 .hero .button-primary:hover { background: var(--hero-hover); }
 
-.hero-figure { min-width: 0; }
+.hero-figure { grid-area: book; min-width: 0; }
 .book-stage {
   position: relative;
   isolation: isolate;
@@ -307,7 +308,7 @@ section[id] { scroll-margin-top: 25px; }
   .hero-copy { padding-bottom: 0; }
 }
 @media (max-width: 780px) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; padding-bottom: 43px; gap: 25px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "book"; padding-top: 28px; padding-bottom: 43px; gap: 25px; }
   .hero h1 { font-size: clamp(39px, 7.8vw, 62px); }
   .hero h1 span:nth-child(2) { display: inline; }
   .hero-desc, .hero-invitation { font-size: 15px; }

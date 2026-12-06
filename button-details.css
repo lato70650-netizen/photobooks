@@ -40,7 +40,7 @@
 /* A more saturated green from the Anyutka palette, with light lettering. */
 .site-header { position: sticky; top: 0; z-index: 20; background: #327567; border-bottom-color: #286558; }
 section[id] { scroll-margin-top: 100px; }
-@media (max-width: 700px) { section[id] { scroll-margin-top: 145px; } }
+@media (max-width: 780px) { section[id] { scroll-margin-top: 176px; } }
 .site-header .wordmark { color: #fff; }
 .site-header .header-inner nav { color: #fff; }
 .site-header .header-inner nav { gap: 10px; }
@@ -59,12 +59,20 @@ section[id] { scroll-margin-top: 100px; }
 .site-header .button-outline { color: #fff; background: transparent; border-color: #d8eee8; }
 .site-header .button-outline:hover { background: #fff; color: #27584d; border-color: #fff; }
 .site-header a:focus-visible { outline-color: #fff; }
-@media (max-width: 700px) {
-  .site-header .header-inner { grid-template-columns: 1fr auto; gap: 8px; padding-block: 12px; }
-  .site-header .wordmark { grid-column: 1; grid-row: 1; }
-  .site-header .header-contact { grid-column: 2; grid-row: 1; }
-  .site-header .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 8px; }
-  .site-header .header-inner nav a { min-height: 40px; padding-inline: 12px; font-size: 13px; }
+.site-header .header-inner nav .nav-contact { display: none; }
+@media (max-width: 780px) {
+  .site-header .header-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 12px; }
+  .site-header .wordmark { grid-column: 1; grid-row: 1; justify-self: center; font-size: 19px; gap: 7px; }
+  .site-header .header-contact { display: none; }
+  .site-header .header-inner nav {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .site-header .header-inner nav a { min-height: 44px; padding-inline: 12px; font-size: .875rem; }
+  .site-header .header-inner nav .nav-contact { display: inline-flex; }
   .site-header .nav-process { display: inline-flex; }
 }
 
@@ -148,7 +156,7 @@ section[id] { scroll-margin-top: 100px; }
 }
 
 /* A faint Minecraft image in the light background of the page. */
-main { position: relative; isolation: isolate; }
+main { position: relative; isolation: isolate; overflow-x: clip; }
 main::before {
   content: "";
   position: absolute;
