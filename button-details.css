@@ -135,13 +135,13 @@ section[id] { scroll-margin-top: 100px; }
   color: inherit;
 }
 
-/* A fine edge and a moving spot of light for the book showcases. */
+/* A visible edge glow and a warm moving glint for the book showcases. */
 .book-stage,
 .showcase-illustrated .showcase-book {
   position: relative;
   isolation: isolate;
   border: 1px solid rgba(89, 68, 66, .22);
-  transition: border-color 220ms ease, box-shadow 220ms ease;
+  transition: border-color 340ms ease, box-shadow 340ms ease;
 }
 .book-stage::after,
 .showcase-illustrated .showcase-book::after {
@@ -151,25 +151,29 @@ section[id] { scroll-margin-top: 100px; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(circle 180px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255,255,255,.35), rgba(255,255,255,.08) 55%, transparent 100%);
+  background:
+    radial-gradient(circle 82px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255,255,255,.92), rgba(255,245,197,.72) 27%, rgba(255,211,118,.38) 58%, transparent 100%),
+    radial-gradient(ellipse 190px 145px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255,216,139,.25), transparent 78%);
+  box-shadow: inset 0 0 0 2px rgba(50,117,103,.48), inset 0 0 28px rgba(50,117,103,.18);
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 340ms ease;
 }
 .book-stage.is-glowing,
 .book-stage:has(:focus-visible),
 .showcase-illustrated .showcase-book.is-glowing,
 .showcase-illustrated .showcase-book:has(:focus-visible) {
-  border-color: rgba(130, 89, 75, .5);
-  box-shadow: 0 7px 22px rgba(88, 65, 58, .12);
+  border-color: rgba(50,117,103,.9);
+  box-shadow: 0 0 0 2px rgba(50,117,103,.24), 0 0 28px rgba(50,117,103,.3), 0 8px 24px rgba(40,72,61,.18);
+  transition-duration: 80ms;
 }
 .book-stage.is-glowing::after,
 .book-stage:has(:focus-visible)::after,
 .showcase-illustrated .showcase-book.is-glowing::after,
-.showcase-illustrated .showcase-book:has(:focus-visible)::after { opacity: 1; }
+.showcase-illustrated .showcase-book:has(:focus-visible)::after { opacity: 1; transition-duration: 80ms; }
 @media (hover: hover) {
   .book-stage:hover {
-    border-color: rgba(130, 89, 75, .5);
-    box-shadow: 0 7px 22px rgba(88, 65, 58, .12);
+    border-color: rgba(50,117,103,.9);
+    box-shadow: 0 0 0 2px rgba(50,117,103,.24), 0 0 28px rgba(50,117,103,.3), 0 8px 24px rgba(40,72,61,.18);
   }
 }
 @media (prefers-reduced-motion: reduce) {

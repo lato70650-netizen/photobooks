@@ -42,7 +42,7 @@
       touchCard = undefined;
     };
     if (immediate) hide();
-    else fadeTimer = setTimeout(hide, 650);
+    else fadeTimer = setTimeout(hide, 1200);
   }
 
   function showTouchLight() {
