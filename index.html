@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фотокниги и детские фотосказки. Посмотрите обложки и развороты и обсудите с нами свою историю.">
+  <title>Фотокниги и детские фотосказки</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="vendor/page-flip.css">
+  <link rel="stylesheet" href="style.css?v=storybook-20">
+  <link rel="stylesheet" href="knizhnaya-vitrina.css?v=home-librio-2">
+  <link rel="stylesheet" href="button-details.css?v=25">
+  <script src="vendor/page-flip.js?v=flip-easing-1" defer></script>
+  <script src="gallery.js?v=soft-page-3" defer></script>
+  <script src="book-card-glow.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#top">
+        <span class="logo-book" aria-hidden="true"></span>
+        <span>Фотокниги</span>
+      </a>
+      <nav aria-label="Главное меню">
+        <a href="#works">Работы</a>
+        <a class="nav-process" href="#process">Как заказать</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="button button-outline header-contact" href="#contact">Связаться <span class="arrow diagonal" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="frame hero" aria-labelledby="hero-heading">
+      <figure class="hero-figure">
+        <div class="book-stage">
+          <button type="button" class="hero-book-button" id="open-featured" aria-label="Открыть книгу «Тимоша и папа в Стране Больших Колёс» крупнее">
+            <img class="hero-book-photo current-book-frame" src="assets/timosha-catalog-1.webp" width="1440" height="900" fetchpriority="high" alt="">
+          </button>
+        </div>
+        <figcaption>
+          <div class="featured-caption">
+            <div aria-live="polite">
+              <span id="featured-title" class="tone-timosha"><strong>Тимоша и папа</strong> <em>в Стране Больших Колёс</em></span>
+              <span class="featured-index" id="featured-index">Пример 1 из 2</span>
+            </div>
+            <div class="pager">
+              <button class="round-button featured-step" type="button" data-featured-step="-1" aria-label="Предыдущий разворот"><span class="arrow left" aria-hidden="true"></span></button>
+              <button class="round-button featured-step" type="button" data-featured-step="1" aria-label="Следующий разворот"><span class="arrow" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="featured-books" role="group" aria-label="Выбрать книгу для просмотра">
+            <button class="featured-choice" type="button" data-featured-book="timosha" aria-pressed="true">Тимоша</button>
+            <button class="featured-choice" type="button" data-featured-book="anfisa" aria-pressed="false">Анфиса</button>
+            <button class="featured-choice" type="button" data-featured-book="alice" aria-pressed="false">Алиса</button>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="hero-copy">
+        <h1 id="hero-heading"><span>Фотокниги</span> <span>и детские</span> <em>фотосказки</em></h1>
+        <p class="hero-lead">Мастерская семейных историй</p>
+        <p class="hero-desc">Семейные моменты, путешествия и сказки, в которых главные герои — ваши близкие. Истории, которые приятно держать в руках и перелистывать вместе.</p>
+        <p class="hero-invitation">Посмотрите наши книги и расскажите нам о своей идее.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" id="read-featured">Полистать книгу <span class="arrow" aria-hidden="true"></span></button>
+          <a class="button button-quiet" href="#contact">Обсудить свою книгу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame works section showcase-illustrated" id="works" aria-labelledby="works-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="works-heading">Наши работы</h2>
+        <p>Откройте книгу, чтобы полистать её целиком.</p>
+      </div>
+      <div class="showcase-grid">
+      <article class="showcase-book tone-timosha">
+        <button class="showcase-art showcase-open" type="button" data-book="timosha" aria-label="Полистать книгу «Тимоша и папа в Стране Больших Колёс»">
+          <img class="showcase-detail" src="assets/timosha-5.webp" alt="" width="900" height="1200" loading="lazy">
+          <img class="showcase-cover" src="assets/timosha-cover.webp" alt="Обложка книги «Тимоша и папа в Стране Больших Колёс»" width="900" height="1200" loading="lazy">
+        </button>
+        <div class="showcase-copy">
+          <h3><strong>Тимоша и папа</strong> <em>в Стране Больших Колёс</em></h3>
+          <p class="showcase-summary">Папа, сын и говорящие машины спешат спасти осенний праздник.</p>
+          <p class="showcase-meta">Семейная сказка <span>·</span> 15 × 20 см</p>
+          <button class="button showcase-read" type="button" data-book="timosha" aria-label="Полистать книгу «Тимоша и папа в Стране Больших Колёс»">Полистать книгу<span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <article class="showcase-book tone-anfisa">
+        <button class="showcase-art showcase-open" type="button" data-book="anfisa" aria-label="Полистать книгу «Анфиса и штурман полуночного ветра»">
+          <img class="showcase-detail" src="assets/anfisa-5.webp" alt="" width="900" height="1200" loading="lazy">
+          <img class="showcase-cover" src="assets/anfisa-cover.webp" alt="Обложка книги «Анфиса и штурман полуночного ветра»" width="900" height="1200" loading="lazy">
+        </button>
+        <div class="showcase-copy">
+          <h3><strong>Анфиса</strong> <em>и штурман полуночного ветра</em></h3>
+          <p class="showcase-summary">Анфиса отправляется на аэростате над поющими барханами и ночными джунглями.</p>
+          <p class="showcase-meta">Приключение в семи главах <span>·</span> 15 × 20 см</p>
+          <button class="button showcase-read" type="button" data-book="anfisa" aria-label="Полистать книгу «Анфиса и штурман полуночного ветра»">Полистать книгу<span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <article class="showcase-book tone-alice">
+        <button class="showcase-art showcase-open" type="button" data-book="alice" aria-label="Полистать книгу «Алиса, мама и колыбельная для упавшей звёздочки»">
+          <img class="showcase-detail" src="assets/alice-5.webp" alt="" width="900" height="1200" loading="lazy">
+          <img class="showcase-cover" src="assets/alice-cover.webp" alt="Обложка книги «Алиса, мама и колыбельная для упавшей звёздочки»" width="900" height="1200" loading="lazy">
+        </button>
+        <div class="showcase-copy">
+          <h3><strong>Алиса, мама</strong> <em>и колыбельная для упавшей звёздочки</em></h3>
+          <p class="showcase-summary">Алиса и мама помогают упавшей звёздочке вернуться на небо.</p>
+          <p class="showcase-meta">Сказка на ночь <span>·</span> 15 × 20 см</p>
+          <button class="button showcase-read" type="button" data-book="alice" aria-label="Полистать книгу «Алиса, мама и колыбельная для упавшей звёздочки»">Полистать книгу<span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      <article class="showcase-book tone-anyutka">
+        <button class="showcase-art showcase-open" type="button" data-book="anyutka" aria-label="Полистать книгу «Анютка и песенка тёплого моря»">
+          <img class="showcase-detail" src="assets/anyutka-5.webp" alt="" width="900" height="1200" loading="lazy">
+          <img class="showcase-cover" src="assets/anyutka-cover.webp" alt="Обложка книги «Анютка и песенка тёплого моря»" width="900" height="1200" loading="lazy">
+        </button>
+        <div class="showcase-copy">
+          <h3><strong>Анютка</strong> <em>и песенка тёплого моря</em></h3>
+          <p class="showcase-summary">Анютка, мама и папа отправляются на поиски звенящей ракушки.</p>
+          <p class="showcase-meta">Семейная сказка у моря <span>·</span> 15 × 20 см</p>
+          <button class="button showcase-read" type="button" data-book="anyutka" aria-label="Полистать книгу «Анютка и песенка тёплого моря»">Полистать книгу<span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <div class="order-landscape">
+      <section class="frame process section" id="process" aria-labelledby="process-heading">
+        <h2 class="section-title" id="process-heading">Как заказать книгу</h2>
+        <ol class="steps">
+          <li><h3>Выбираем историю</h3><p>Вдохновитесь одной из работ или расскажите, какую книгу хотите сделать.</p></li>
+          <li><h3>Обсуждаем детали</h3><p>Вместе решаем, кто станет героем, что войдёт в книгу и какой формат подойдёт.</p></li>
+          <li><h3>Создаём книгу</h3><p>Согласуем стоимость и создаём книгу по вашей истории.</p></li>
+        </ol>
+      </section>
+
+      <section class="frame faq section" id="faq" aria-labelledby="faq-heading">
+        <h2 class="section-title" id="faq-heading">Частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>У меня 100 фотографий. Сколько будет стоить фотокнига?</summary>
+            <div class="faq-answer">
+              <p>Сколько снимков поместится в книгу, зависит от оформления. Цену определяют формат книги и количество разворотов. За число фотографий отдельно доплачивать не нужно.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько ждать готовую книгу?</summary>
+            <div class="faq-answer">
+              <p>С момента заказа ориентируйтесь примерно на 10 дней для классической фотокниги и 20 дней для поздравительной. Точный срок зависит от нашей загрузки и региона доставки.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Как вы доставляете фотокниги?</summary>
+            <div class="faq-answer">
+              <p>Доставка по России входит в стоимость. Отправляем через 5Post, Яндекс Доставку или Почту России.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Что делать, если мне не понравится макет?</summary>
+            <div class="faq-answer">
+              <p>Перед печатью мы покажем макет книги. Если захочется что-то изменить или добавить, обсудим пожелания и внесём правки. В печать книга отправится после вашего согласования.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Как собрать материалы для книги?</summary>
+            <div class="faq-answer">
+              <p>Выберите фотографии, которые хотите увидеть в книге, и пришлите их нам по электронной почте или другим удобным способом. Можно добавить детские рисунки, письма и другие памятные материалы.</p>
+              <p>Если для вас важен порядок снимков, напишите, какие фотографии должны идти друг за другом.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли напечатать фотографии с плёнки?</summary>
+            <div class="faq-answer">
+              <p>Да, подскажем, как подготовить снимки с плёнки к печати.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="frame contact-inner">
+        <h2 class="section-title" id="contact-heading">Обсудим вашу книгу?</h2>
+        <div class="contact-copy">
+          <p>Расскажите, для кого она и какая история вам близка. Формат и стоимость обсудим вместе.</p>
+        </div>
+        <div class="contact-channels">
+          <a class="button contact-write" href="https://t.me/V_441_V" target="_blank" rel="noopener noreferrer">Написать нам</a>
+          <div class="contact-socials" role="group" aria-label="Связаться с нами в соцсетях">
+            <a class="contact-social" href="https://t.me/V_441_V" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Написать в Telegram">
+              <img src="assets/contact-telegram.svg" width="40" height="40" alt="">
+            </a>
+            <span class="contact-social contact-social-pending" role="img" aria-label="MAX — скоро" title="MAX — скоро">
+              <img src="assets/contact-max.svg" width="40" height="40" alt="">
+            </span>
+            <span class="contact-social contact-social-pending" role="img" aria-label="ВКонтакте — скоро" title="ВКонтакте — скоро">
+              <img src="assets/contact-vk.svg" width="40" height="40" alt="">
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame"><span>Фотокниги и детские фотосказки</span><a href="#top">Наверх <span class="arrow up" aria-hidden="true"></span></a></div>
+  </footer>
+
+  <dialog class="viewer" id="book-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-shell">
+      <div class="viewer-header">
+        <h2 id="viewer-title"></h2>
+        <button class="round-button" id="close-viewer" type="button" autofocus aria-label="Закрыть просмотр"><span class="cross" aria-hidden="true"></span></button>
+      </div>
+      <div class="viewer-media" id="viewer-media" role="region" aria-label="Страницы книги" tabindex="0"></div>
+      <p class="viewer-mobile-note">Прокрутите страницы, чтобы увидеть разворот целиком.</p>
+      <p class="viewer-caption" id="viewer-caption" aria-live="polite"></p>
+      <div class="viewer-controls">
+        <button class="round-button" type="button" data-viewer-step="-1" aria-label="Листать назад"><span class="arrow left" aria-hidden="true"></span></button>
+        <select class="viewer-select" id="viewer-select" aria-label="Перейти к странице"></select>
+        <button class="round-button" type="button" data-viewer-step="1" aria-label="Листать вперёд"><span class="arrow" aria-hidden="true"></span></button>
+      </div>
+      <a class="inline-action viewer-contact" id="viewer-contact" href="#contact">Обсудить свою книгу <span class="arrow diagonal" aria-hidden="true"></span></a>
+    </div>
+  </dialog>
+</body>
+</html>

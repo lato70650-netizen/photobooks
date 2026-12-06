@@ -1,0 +1,290 @@
+/* Soft, tactile controls to match the books without changing the layout. */
+.site-header .button,
+.hero .button,
+.showcase-copy .button,
+.viewer-contact .button {
+  border-radius: 999px;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.hero .button-primary,
+.showcase-copy .showcase-read {
+  box-shadow: 0 4px 10px rgba(71, 41, 38, .16);
+}
+.site-header .button-outline {
+  background: #fffaf5;
+  border-color: #b6a2a3;
+}
+.hero .button-quiet {
+  padding-inline: 17px;
+  border-color: #cfbcb8;
+  background: #fffaf5;
+}
+.round-button {
+  background: #fffaf5;
+  border-color: #bdb1b5;
+  box-shadow: 0 2px 6px rgba(58, 45, 54, .08);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.featured-choice { border-radius: 999px; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }
+.featured-choice[aria-pressed="true"] { border-color: #d7aea0; background: #f8eae3; }
+@media (hover: hover) {
+  .hero .button-primary:hover, .showcase-copy .showcase-read:hover { transform: translateY(-2px); box-shadow: 0 7px 15px rgba(71, 41, 38, .2); }
+  .site-header .button-outline:hover, .hero .button-quiet:hover { background: #f8eae3; border-color: #bd8774; color: #803020; }
+  .round-button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 5px 10px rgba(58, 45, 54, .13); }
+}
+.hero .button:active, .showcase-copy .button:active, .round-button:not(:disabled):active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .site-header .button, .hero .button, .showcase-copy .button, .round-button, .featured-choice { transition: none; }
+}
+
+/* A more saturated green from the Anyutka palette, with light lettering. */
+.site-header { position: sticky; top: 0; z-index: 20; background: #327567; border-bottom-color: #286558; }
+section[id] { scroll-margin-top: 100px; }
+@media (max-width: 700px) { section[id] { scroll-margin-top: 145px; } }
+.site-header .wordmark { color: #fff; }
+.site-header .header-inner nav { color: #fff; }
+.site-header .header-inner nav { gap: 10px; }
+.site-header .header-inner nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.site-header .header-inner nav a:hover { background: #fff; color: #27584d; border-color: #fff; }
+.site-header .button-outline { color: #fff; background: transparent; border-color: #d8eee8; }
+.site-header .button-outline:hover { background: #fff; color: #27584d; border-color: #fff; }
+.site-header a:focus-visible { outline-color: #fff; }
+@media (max-width: 700px) {
+  .site-header .header-inner { grid-template-columns: 1fr auto; gap: 8px; padding-block: 12px; }
+  .site-header .wordmark { grid-column: 1; grid-row: 1; }
+  .site-header .header-contact { grid-column: 2; grid-row: 1; }
+  .site-header .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 8px; }
+  .site-header .header-inner nav a { min-height: 40px; padding-inline: 12px; font-size: 13px; }
+  .site-header .nav-process { display: inline-flex; }
+}
+
+/* Book selection beneath the featured spread. */
+.featured-caption strong {
+  font-family: var(--display);
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3b3059;
+}
+.featured-index { font-size: 13px; }
+.featured-books { gap: 8px; margin-top: 12px; }
+.featured-choice {
+  min-height: 44px;
+  padding-inline: 17px;
+  border: 1px solid #d5beb5;
+  background: #fffaf5;
+  color: #544151;
+  font-size: 13px;
+}
+.featured-choice[aria-pressed="true"] { background: #a23e2e; border-color: #a23e2e; color: #fff; }
+.featured-choice[aria-pressed="true"]:hover { background: #803020; border-color: #803020; color: #fff; }
+@media (max-width: 480px) {
+  .featured-caption strong { font-size: 17px; }
+  .featured-books { gap: 6px; }
+  .featured-choice { padding-inline: 13px; }
+}
+
+/* Mirror the typography and palette of each book's showcase title. */
+#featured-title { display: block; color: var(--story-ink); line-height: 1.2; }
+.featured-caption #featured-title strong {
+  display: block;
+  font: 800 20px/1.1 var(--sans);
+  letter-spacing: -.025em;
+  color: inherit;
+}
+.featured-caption #featured-title em {
+  display: block;
+  margin-top: 3px;
+  font: italic 16px/1.25 var(--display);
+  color: inherit;
+}
+
+/* A fine edge and a moving spot of light for the book showcases. */
+.book-stage,
+.showcase-illustrated .showcase-book {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(89, 68, 66, .22);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+.book-stage::after,
+.showcase-illustrated .showcase-book::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 180px at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255,255,255,.35), rgba(255,255,255,.08) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.book-stage:hover,
+.book-stage.is-glowing,
+.book-stage:focus-within,
+.showcase-illustrated .showcase-book.is-glowing,
+.showcase-illustrated .showcase-book:focus-within {
+  border-color: rgba(130, 89, 75, .5);
+  box-shadow: 0 7px 22px rgba(88, 65, 58, .12);
+}
+.book-stage.is-glowing::after,
+.book-stage:focus-within::after,
+.showcase-illustrated .showcase-book.is-glowing::after,
+.showcase-illustrated .showcase-book:focus-within::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .book-stage, .book-stage::after,
+  .showcase-illustrated .showcase-book,
+  .showcase-illustrated .showcase-book::after { transition: none; }
+}
+
+/* A faint Minecraft image in the light background of the page. */
+main { position: relative; isolation: isolate; }
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/minecraft-background.webp") center top / max(100%, 1000px) auto repeat-y;
+  opacity: .07;
+}
+
+/* Continue the same landscape behind the ordering steps and the FAQ. */
+#works::before, .order-landscape {
+  background: linear-gradient(rgba(255,253,248,.93), rgba(255,253,248,.93)), url("assets/minecraft-landscape.webp") center 55% / cover no-repeat;
+}
+#works { position: relative; isolation: isolate; }
+#works::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2);
+  pointer-events: none;
+}
+.order-landscape .process { padding-bottom: clamp(26px, 3.8vw, 48px); }
+
+.faq {
+  padding-top: 0;
+  border-top: 0;
+}
+.faq h2 { font-size: clamp(28px, 3.6vw, 46px); }
+.faq-list {
+  max-width: 60rem;
+  margin-top: clamp(16px, 2.2vw, 26px);
+  border-bottom: 1px solid #dbc9be;
+}
+.faq-item { border-top: 1px solid #dbc9be; }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 4px 12px 0;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.4;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.faq-item summary::after {
+  content: "";
+  flex: 0 0 28px;
+  height: 28px;
+  border: 1px solid #ddbaad;
+  border-radius: 50%;
+  background:
+    linear-gradient(#803020, #803020) center / 11px 1.5px no-repeat,
+    linear-gradient(#803020, #803020) center / 1.5px 11px no-repeat,
+    #fffaf5;
+}
+.faq-item[open] summary::after { background-size: 11px 1.5px, 0 0, auto; }
+@media (hover: hover) {
+  .faq-item summary:hover { color: #803020; }
+  .faq-item summary:hover::after { background-color: #f8eae3; }
+}
+.faq-answer {
+  padding: 0 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.faq-answer p { max-width: 62ch; }
+.faq-answer p + p { margin-top: 9px; }
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.contact-write {
+  min-width: 13.5rem;
+  min-height: 3.25rem;
+  padding-inline: 2rem;
+  border: 1px solid #327567;
+  border-radius: 999px;
+  background: #327567;
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(40 68 60 / 12%);
+  font-size: 1rem;
+}
+.contact-socials { display: flex; justify-content: center; gap: 1rem; }
+.contact-social {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: .75rem;
+}
+.contact-social img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.contact-social-pending { opacity: .6; }
+@media (hover: hover) {
+  .contact-write:hover { background: #286558; border-color: #286558; }
+  a.contact-social:hover { background: rgb(255 255 255 / 65%); }
+}
+
+/* A shared size and central axis for the four main section headings. */
+.section .section-title,
+.contact .section-title {
+  width: 100%;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.036em;
+  text-align: center;
+  text-wrap: balance;
+}
+.works .section-head {
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  text-align: center;
+}
+.works .section-head p { width: auto; max-width: 42ch; }
+.faq-list { margin-inline: auto; }
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+.contact-copy p {
+  max-width: 52ch;
+  margin: 1rem auto 0;
+  text-wrap: pretty;
+}
