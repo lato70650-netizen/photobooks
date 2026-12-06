@@ -73,7 +73,23 @@ for (const [key, book] of Object.entries(books)) {
     }
   }
   book.slides.push(slide([2], "Задняя обложка", "left"));
+  book.mobileSlides = book.slides.flatMap((spread) => spread.files.map((file, page) => {
+    const number = Number(file.slice(file.lastIndexOf("-") + 1));
+    const label = spread.files.length === 1 ? spread.label
+      : `Страница ${number - 2}${book.blankPages.includes(number) ? " (пустая)" : ""}`;
+    return {
+      ...spread,
+      files: [file],
+      descriptions: [spread.descriptions[page]],
+      label,
+      singleSide: "right",
+    };
+  }));
   book.previews = book.samples.filter((sample) => sample.photo);
+}
+
+function getViewerSlides(book) {
+  return narrowReader.matches ? book.mobileSlides : book.slides;
 }
 
 async function prepareImage(file, width, height, description = "") {
@@ -191,7 +207,7 @@ function setupFeatured(featuredOpen) {
     const { key, index } = featuredShown;
     const book = books[key];
     const firstFile = book.previews[index].files[0];
-    const slide = book.slides.findIndex((item) => item.files[0] === firstFile);
+    const slide = getViewerSlides(book).findIndex((item) => item.files.includes(firstFile));
     selectViewer(book, slide, 1, true);
   });
   document.querySelector("#read-featured").addEventListener("click", () => {
@@ -212,6 +228,11 @@ let endPageTurn;
 function makeViewerFrame(slide, images) {
   const frame = document.createElement("div");
   frame.className = "viewer-spread";
+  if (narrowReader.matches) {
+    frame.classList.add("is-mobile-page", "is-single");
+    frame.append(...images);
+    return frame;
+  }
   if (slide.singleSide) {
     const empty = document.createElement("span");
     empty.className = "viewer-empty-page";
@@ -228,14 +249,15 @@ function makeViewerFrame(slide, images) {
 function turnPage(frame, direction) {
   const previous = viewerMedia.querySelector(".current-book-frame");
   const PageFlip = window.St?.PageFlip;
-  if (!previous || !PageFlip || reducedMotion.matches || narrowReader.matches) {
+  if (!previous || !PageFlip || reducedMotion.matches) {
     showFrame(viewerMedia, frame, direction, true, 400);
     return;
   }
 
   const mediaBounds = viewerMedia.getBoundingClientRect();
+  const portrait = narrowReader.matches;
   const leftPage = previous.children[0].getBoundingClientRect();
-  const rightPage = previous.children[1].getBoundingClientRect();
+  const rightPage = portrait ? leftPage : previous.children[1].getBoundingClientRect();
   const width = Math.floor(rightPage.width);
   const height = Math.floor(rightPage.height);
   if (!width || !height) {
@@ -247,13 +269,13 @@ function turnPage(frame, direction) {
   overlay.className = "page-turn";
   overlay.setAttribute("aria-hidden", "true");
   Object.assign(overlay.style, {
-    left: `${leftPage.right - width - mediaBounds.left}px`,
+    left: `${(portrait ? rightPage.left : leftPage.right - width) - mediaBounds.left}px`,
     top: `${rightPage.top - mediaBounds.top}px`,
-    width: `${width * 2}px`,
+    width: `${width * (portrait ? 1 : 2)}px`,
     height: `${height}px`,
   });
 
-  // The temporary book has the two facing pages before and after the turn.
+  // Use the same soft-page animation, with one full-size page on phones.
   const turnsForward = direction > 0;
   const spreads = turnsForward ? [previous, frame] : [frame, previous];
   const sheets = spreads.flatMap((spread) => Array.from(spread.children, (page) => {
@@ -270,8 +292,9 @@ function turnPage(frame, direction) {
   }));
 
   const duration = 1150;
-  const startPage = turnsForward ? 0 : 2;
-  const destPage = turnsForward ? 2 : 0;
+  const step = portrait ? 1 : 2;
+  const startPage = turnsForward ? 0 : step;
+  const destPage = turnsForward ? step : 0;
   let player;
   let timeout;
   function dispose() {
@@ -296,7 +319,7 @@ function turnPage(frame, direction) {
       flipEasing: (progress) => progress * progress * (3 - 2 * progress),
       maxShadowOpacity: 0.42,
       autoSize: false,
-      usePortrait: false,
+      usePortrait: portrait,
       useMouseEvents: false,
     });
     player.on("init", () => requestAnimationFrame(() => {
@@ -315,21 +338,24 @@ function turnPage(frame, direction) {
 
 function buildViewerControls(book) {
   viewerTitle.textContent = book.title;
-  viewerSelect.replaceChildren(...book.slides.map((slide, index) => new Option(slide.label, index)));
+  viewerSelect.replaceChildren(...getViewerSlides(book).map((slide, index) => new Option(slide.label, index)));
 }
 
 function setViewerPosition(book, index) {
   viewerSelect.selectedIndex = index;
   viewerSteps.forEach((button) => {
     const next = index + Number(button.dataset.viewerStep);
-    button.disabled = next < 0 || next >= book.slides.length;
+    button.disabled = next < 0 || next >= getViewerSlides(book).length;
   });
 }
 
-async function selectViewer(book, index, direction, opening = false) {
-  const target = { book, index };
+async function selectViewer(book, index, direction, opening = false, preferredFile) {
+  const slides = getViewerSlides(book);
+  const slide = slides[index];
+  if (!slide) return;
+  const file = slide.files.includes(preferredFile) ? preferredFile : slide.files[0];
+  const target = { book, index, file };
   viewerTarget = target;
-  const slide = book.slides[index];
 
   if (!opening && viewerShown?.book === book && viewerShown.index === index) {
     viewerCaption.textContent = slide.caption;
@@ -346,6 +372,8 @@ async function selectViewer(book, index, direction, opening = false) {
     endPageTurn?.();
     const frame = makeViewerFrame(slide, pages);
     if (opening) buildViewerControls(book);
+    viewerCaption.textContent = slide.caption;
+    setViewerPosition(book, index);
     viewerMedia.classList.toggle("is-single", Boolean(slide.singleSide));
     viewerMedia.scrollTop = 0;
     if (!opening && viewerShown?.book === book && Math.abs(index - viewerShown.index) === 1) {
@@ -353,12 +381,10 @@ async function selectViewer(book, index, direction, opening = false) {
     } else {
       showFrame(viewerMedia, frame, direction, !opening, 400);
     }
-    viewerCaption.textContent = slide.caption;
-    setViewerPosition(book, index);
     viewerShown = target;
 
     if (opening && !viewer.open) viewer.showModal();
-    const nearbyFiles = [book.slides[index - 1], book.slides[index + 1]].flatMap((item) => item?.files ?? []);
+    const nearbyFiles = [slides[index - 1], slides[index + 1]].flatMap((item) => item?.files ?? []);
     warmImages(nearbyFiles, 900, 1200);
   } catch {
     if (viewerTarget !== target) return;
@@ -386,15 +412,50 @@ function moveViewer(step) {
   if (!viewerTarget) return;
   const { book, index } = viewerTarget;
   const next = index + step;
-  if (next < 0 || next >= book.slides.length) return;
+  if (next < 0 || next >= getViewerSlides(book).length) return;
   selectViewer(book, next, step);
 }
 
 function closeViewer() {
   viewerTarget = undefined;
+  swipeStart = undefined;
   endPageTurn?.();
   viewer.close();
 }
+
+let swipeStart;
+viewerMedia.addEventListener("pointerdown", (event) => {
+  swipeStart = undefined;
+  if (!narrowReader.matches || !event.isPrimary || event.button !== 0) return;
+  swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  viewerMedia.setPointerCapture(event.pointerId);
+});
+viewerMedia.addEventListener("pointerup", (event) => {
+  const start = swipeStart;
+  swipeStart = undefined;
+  if (!start || start.id !== event.pointerId) return;
+  if (viewerMedia.hasPointerCapture(event.pointerId)) viewerMedia.releasePointerCapture(event.pointerId);
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) moveViewer(dx < 0 ? 1 : -1);
+});
+viewerMedia.addEventListener("pointercancel", () => { swipeStart = undefined; });
+viewerMedia.addEventListener("lostpointercapture", () => { swipeStart = undefined; });
+viewerMedia.addEventListener("dragstart", (event) => {
+  if (narrowReader.matches) event.preventDefault();
+});
+
+narrowReader.addEventListener("change", () => {
+  if (!viewer.open && !viewerTarget) return;
+  const current = viewerTarget ?? viewerShown;
+  if (!current) return;
+  swipeStart = undefined;
+  endPageTurn?.();
+  const index = getViewerSlides(current.book).findIndex((slide) => slide.files.includes(current.file));
+  selectViewer(current.book, Math.max(0, index), 0, true, current.file);
+});
+window.addEventListener("resize", () => endPageTurn?.());
+reducedMotion.addEventListener("change", () => endPageTurn?.());
 
 document.querySelectorAll("[data-book]").forEach((button) => {
   const book = books[button.dataset.book];
@@ -418,6 +479,7 @@ document.querySelector("#close-viewer").addEventListener("click", closeViewer);
 document.querySelector("#viewer-contact").addEventListener("click", closeViewer);
 viewer.addEventListener("cancel", () => {
   viewerTarget = undefined;
+  swipeStart = undefined;
   endPageTurn?.();
 });
 viewer.addEventListener("click", (event) => {
