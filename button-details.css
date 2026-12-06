@@ -150,12 +150,15 @@ section[id] { scroll-margin-top: 100px; }
   z-index: 2;
   left: var(--glow-x, 50%);
   top: var(--glow-y, 50%);
-  width: 84px;
-  height: 30px;
+  width: 34px;
+  height: 12px;
   transform: translate(-50%, -50%) rotate(-18deg);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse, rgba(255,255,255,.68), rgba(235,251,253,.42) 24%, rgba(140,211,221,.24) 48%, transparent 100%);
+  background:
+    radial-gradient(ellipse 4px 3px at center, #fff, rgba(255,255,255,.65) 45%, transparent 100%),
+    linear-gradient(90deg, transparent, rgba(255,255,255,.8) 42%, #fff 50%, rgba(255,255,255,.8) 58%, transparent) center / 100% 1.5px no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(35,72,63,.12));
   opacity: 0;
   transition: opacity 140ms ease-out;
 }
