@@ -30,19 +30,13 @@
   let touchCard;
   let touchPoint;
   let touchFrame;
-  let fadeTimer;
 
-  function clearTouchLight(immediate = false) {
+  function clearTouchLight() {
     touchId = null;
     cancelAnimationFrame(touchFrame);
     touchFrame = undefined;
-    clearTimeout(fadeTimer);
-    const hide = () => {
-      touchCard?.classList.remove('is-glowing');
-      touchCard = undefined;
-    };
-    if (immediate) hide();
-    else fadeTimer = setTimeout(hide, 1200);
+    touchCard?.classList.remove('is-glowing');
+    touchCard = undefined;
   }
 
   function showTouchLight() {
@@ -56,7 +50,7 @@
 
   // Passive touch events keep arriving during native scrolling, after pointercancel.
   document.addEventListener('touchstart', (event) => {
-    clearTouchLight(true);
+    clearTouchLight();
     if (event.touches.length !== 1) return;
     touchPoint = event.touches[0];
     touchId = touchPoint.identifier;
@@ -65,12 +59,12 @@
   document.addEventListener('touchmove', (event) => {
     if (touchId === null) return;
     if (event.touches.length !== 1) {
-      clearTouchLight(true);
+      clearTouchLight();
       return;
     }
     const touch = Array.from(event.touches).find((item) => item.identifier === touchId);
     if (!touch) {
-      clearTouchLight(true);
+      clearTouchLight();
       return;
     }
     touchPoint = touch;
@@ -79,9 +73,9 @@
   document.addEventListener('touchend', (event) => {
     if (Array.from(event.changedTouches).some((touch) => touch.identifier === touchId)) clearTouchLight();
   }, { passive: true });
-  document.addEventListener('touchcancel', () => clearTouchLight(true), { passive: true });
+  document.addEventListener('touchcancel', clearTouchLight, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearTouchLight(true);
+    if (document.hidden) clearTouchLight();
   });
-  window.addEventListener('blur', () => clearTouchLight(true));
+  window.addEventListener('blur', clearTouchLight);
 })();
