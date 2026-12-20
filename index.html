@@ -14,34 +14,35 @@
   <script src="gallery.js?v=soft-page-5" defer></script>
   <script src="book-card-glow.js?v=8" defer></script>
   <style>
+    .hero-figure { container-type: inline-size; }
+
     .book-aside {
       position: relative;
-      max-width: 27rem;
-      margin: 1.4rem 0 0 auto;
-      padding: .9rem 1.05rem 1rem;
-      border: 1px solid #dfc5b6;
-      border-radius: 12px;
-      background: #fbf1e7;
-      color: #644d42;
-      font-size: .94rem;
-      line-height: 1.5;
+      justify-self: end;
+      max-width: 13.25rem;
+      margin: .85rem 0 0 auto;
+      padding: .65rem .8rem .7rem;
+      border: 1px solid #9db8a8;
+      border-radius: .85rem;
+      background: #eaf3ed;
+      color: #35564a;
+      font-size: .875rem;
+      line-height: 1.36;
+      text-align: center;
     }
 
-    .book-aside strong {
+    .book-aside-subtitle {
       display: block;
-      margin-bottom: .35rem;
-      color: #573728;
-      font: 600 clamp(1.13rem, 1.7vw, 1.35rem)/1.22 var(--display);
-      text-wrap: pretty;
+      margin-top: .23rem;
     }
 
     .book-aside-arrow {
       position: absolute;
-      top: -1.35rem;
-      inset-inline-end: 1rem;
-      width: 2.85rem;
-      height: 1.75rem;
-      color: #995f4d;
+      top: -1.6rem;
+      inset-inline-end: .63rem;
+      width: 2.65rem;
+      height: 2.15rem;
+      color: #4c806e;
       pointer-events: none;
     }
 
@@ -52,7 +53,7 @@
     }
 
     .book-aside-arrow::before {
-      inset: .28rem .3rem 0 .4rem;
+      inset: .28rem .28rem 0 .4rem;
       border-top: 1.5px solid;
       border-right: 1.5px solid;
       border-top-right-radius: 100%;
@@ -60,21 +61,39 @@
     }
 
     .book-aside-arrow::after {
-      top: .1rem;
-      left: .35rem;
-      width: .47rem;
-      height: .47rem;
+      top: .08rem;
+      left: .34rem;
+      width: .49rem;
+      height: .49rem;
       border-top: 1.5px solid;
       border-left: 1.5px solid;
       transform: rotate(-33deg);
     }
 
+    @container (min-width: 31rem) {
+      .featured-with-note {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        grid-template-areas: "caption note" "books note";
+        column-gap: clamp(.85rem, 3cqi, 1.5rem);
+        align-items: start;
+      }
+
+      .featured-with-note .featured-caption { grid-area: caption; }
+      .featured-with-note .featured-books { grid-area: books; }
+
+      .featured-with-note .book-aside {
+        grid-area: note;
+        margin-top: .7rem;
+      }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-      .book-aside.is-in-view { animation: book-aside-float 4s ease-in-out; }
+      .book-aside.is-in-view { animation: book-aside-float 3.6s ease-in-out; }
 
       @keyframes book-aside-float {
         0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-4px); }
+        50% { transform: translateY(-3px); }
       }
     }
   </style>
@@ -116,7 +135,7 @@
             <img class="hero-book-photo current-book-frame" src="assets/timosha-catalog-1.webp" width="1440" height="900" fetchpriority="high" alt="">
           </button>
         </div>
-        <figcaption>
+        <figcaption class="featured-with-note">
           <div class="featured-caption">
             <div aria-live="polite">
               <span id="featured-title" class="tone-timosha"><strong>Тимоша и папа</strong> <em>в Стране Больших Колёс</em></span>
@@ -134,8 +153,8 @@
           </div>
           <p class="book-aside">
             <span class="book-aside-arrow" aria-hidden="true"></span>
-            <strong>В сказку можно взять даже любимую игрушку</strong>
-            А ещё знакомый двор, собаку или смешную фразу, которую у вас дома знают все.
+            В сказку можно взять даже <strong>любимую игрушку</strong>.
+            <span class="book-aside-subtitle">А ещё знакомый двор, собаку или смешную фразу, которую у вас дома знают все.</span>
           </p>
         </figcaption>
       </figure>
