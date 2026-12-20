@@ -13,6 +13,71 @@
   <script src="vendor/page-flip.js?v=flip-easing-1" defer></script>
   <script src="gallery.js?v=soft-page-5" defer></script>
   <script src="book-card-glow.js?v=8" defer></script>
+  <style>
+    .book-aside {
+      position: relative;
+      max-width: 27rem;
+      margin: 1.4rem 0 0 auto;
+      padding: .9rem 1.05rem 1rem;
+      border: 1px solid #dfc5b6;
+      border-radius: 12px;
+      background: #fbf1e7;
+      color: #644d42;
+      font-size: .94rem;
+      line-height: 1.5;
+    }
+
+    .book-aside strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: #573728;
+      font: 600 clamp(1.13rem, 1.7vw, 1.35rem)/1.22 var(--display);
+      text-wrap: pretty;
+    }
+
+    .book-aside-arrow {
+      position: absolute;
+      top: -1.35rem;
+      inset-inline-end: 1rem;
+      width: 2.85rem;
+      height: 1.75rem;
+      color: #995f4d;
+      pointer-events: none;
+    }
+
+    .book-aside-arrow::before,
+    .book-aside-arrow::after {
+      position: absolute;
+      content: "";
+    }
+
+    .book-aside-arrow::before {
+      inset: .28rem .3rem 0 .4rem;
+      border-top: 1.5px solid;
+      border-right: 1.5px solid;
+      border-top-right-radius: 100%;
+      transform: rotate(12deg);
+    }
+
+    .book-aside-arrow::after {
+      top: .1rem;
+      left: .35rem;
+      width: .47rem;
+      height: .47rem;
+      border-top: 1.5px solid;
+      border-left: 1.5px solid;
+      transform: rotate(-33deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .book-aside.is-in-view { animation: book-aside-float 4s ease-in-out; }
+
+      @keyframes book-aside-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -67,6 +132,11 @@
             <button class="featured-choice" type="button" data-featured-book="anfisa" aria-pressed="false">Анфиса</button>
             <button class="featured-choice" type="button" data-featured-book="alice" aria-pressed="false">Алиса</button>
           </div>
+          <p class="book-aside">
+            <span class="book-aside-arrow" aria-hidden="true"></span>
+            <strong>В сказку можно взять даже любимую игрушку</strong>
+            А ещё знакомый двор, собаку или смешную фразу, которую у вас дома знают все.
+          </p>
         </figcaption>
       </figure>
 
@@ -228,5 +298,17 @@
       <a class="inline-action viewer-contact" id="viewer-contact" href="#contact">Обсудить свою книгу <span class="arrow diagonal" aria-hidden="true"></span></a>
     </div>
   </dialog>
+  <script>
+    const bookAside = document.querySelector(".book-aside");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        bookAside.classList.add("is-in-view");
+        observer.disconnect();
+      }, { threshold: .6 });
+      observer.observe(bookAside);
+    }
+  </script>
 </body>
 </html>
