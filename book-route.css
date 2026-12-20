@@ -1,0 +1,166 @@
+/* Illustrated order path between the portfolio and the ordering details. */
+.book-route {
+  --art-size: clamp(8.5rem, 14vw, 12.5rem);
+  --step-offset: clamp(3rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin-block: 0;
+  padding: 0 0 clamp(2.75rem, 5vw, 4.5rem);
+  color: #234941;
+}
+
+.book-route li { text-align: center; }
+
+.book-route li:nth-child(even) { padding-top: var(--step-offset); }
+
+.route-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--art-size);
+  margin-bottom: .85rem;
+  font-size: var(--art-size);
+}
+
+.route-art::before {
+  content: "";
+  position: absolute;
+  width: 1.1em;
+  aspect-ratio: 1;
+  background: #32756720;
+  clip-path: polygon(50% 0, 54% 26%, 61% 39%, 74% 46%, 100% 50%, 74% 54%, 61% 61%, 54% 74%, 50% 100%, 46% 74%, 39% 61%, 26% 54%, 0 50%, 26% 46%, 39% 39%, 46% 26%);
+}
+
+.route-letter {
+  width: .63em;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 .035em .025em #3d473528);
+}
+
+.route-photos {
+  position: relative;
+  width: .54em;
+  height: .61em;
+  transform: rotate(9deg) translateX(.04em);
+}
+
+.route-photos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-.09em) rotate(-23deg);
+  background: #fff url("assets/anfisa-cover.webp") center / cover content-box no-repeat;
+  padding: .032em .032em .09em;
+  box-shadow: 0 .02em .04em #493c322b;
+  z-index: -1;
+}
+
+.route-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: .032em .032em .09em;
+  background: white url("assets/anfisa-5.webp") 38% 51% / 214% auto content-box no-repeat;
+  border-radius: .012em;
+  box-shadow: 0 .025em .055em #493c3240;
+}
+
+.route-cover {
+  width: .54em;
+  height: auto;
+  border-radius: .012em;
+  transform: perspective(3em) rotateY(-16deg) rotateZ(-5deg);
+  box-shadow: -.024em 0 #453725, -.035em .01em #55452d, 0 .04em .06em #43332947;
+}
+
+.route-spread {
+  position: relative;
+  display: flex;
+  width: .94em;
+  transform: perspective(2em) rotateX(31deg) rotateZ(-7deg);
+  filter: drop-shadow(0 .04em .03em #493c3245);
+}
+
+.route-spread img {
+  width: 50%;
+  height: auto;
+  border-radius: 7% 7% 2% 2%;
+  box-shadow: 0 .016em #eee6d4, 0 .027em #7e6043;
+  transform-origin: right center;
+  transform: skewY(4deg);
+}
+
+.route-spread img + img { transform-origin: left center; transform: skewY(-4deg); }
+.route-spread::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 39%, #51382022 49%, #49352044 50%, #51382011 53%, transparent 58%);
+}
+
+.route-arrow {
+  position: absolute;
+  left: calc(100% - .19em);
+  top: calc(50% + var(--step-offset) / 2 - .12em);
+  width: .38em;
+  fill: none;
+  stroke: #478574;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.book-route li:nth-child(2) .route-arrow { top: calc(50% - var(--step-offset) / 2 - .12em); }
+
+.route-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  padding: 0 .45rem;
+  font-size: clamp(.9rem, 1.2vw, 1rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.route-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: white;
+  background: #327567;
+  font-size: .9rem;
+}
+
+@media (max-width: 800px) {
+  .book-route {
+    --art-size: clamp(6.6rem, 33vw, 10.5rem);
+    --step-offset: 0px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3.25rem;
+  }
+
+  .book-route li:last-child { grid-column: 1; grid-row: 2; }
+  .book-route li:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .route-art { margin-bottom: .45rem; }
+  .route-label { max-width: 10rem; font-size: .875rem; gap: .4rem; padding-inline: .2rem; }
+  .route-number { width: 1.55rem; height: 1.55rem; font-size: .8rem; }
+  .route-spread { width: .88em; }
+  .book-route li:nth-child(2) { position: relative; }
+  .book-route li:nth-child(2) .route-art { position: static; }
+  .book-route li:nth-child(2) .route-arrow {
+    top: calc(100% + 1.625rem);
+    left: 50%;
+    margin: 0;
+    width: 2.4rem;
+    transform: translate(-50%, -50%) rotate(120deg);
+  }
+  .book-route li:nth-child(3) .route-arrow { left: .075em; width: .32em; transform: translateX(-50%) scaleX(-1); }
+}
