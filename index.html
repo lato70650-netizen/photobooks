@@ -13,90 +13,6 @@
   <script src="vendor/page-flip.js?v=flip-easing-1" defer></script>
   <script src="gallery.js?v=soft-page-5" defer></script>
   <script src="book-card-glow.js?v=8" defer></script>
-  <style>
-    .hero-figure { container-type: inline-size; }
-
-    .book-aside {
-      position: relative;
-      justify-self: end;
-      max-width: 13.25rem;
-      margin: .85rem 0 0 auto;
-      padding: .65rem .8rem .7rem;
-      border: 1px solid #9db8a8;
-      border-radius: .85rem;
-      background: #eaf3ed;
-      color: #35564a;
-      font-size: .875rem;
-      line-height: 1.36;
-      text-align: center;
-    }
-
-    .book-aside-subtitle {
-      display: block;
-      margin-top: .23rem;
-    }
-
-    .book-aside-arrow {
-      position: absolute;
-      top: -1.6rem;
-      inset-inline-end: .63rem;
-      width: 2.65rem;
-      height: 2.15rem;
-      color: #4c806e;
-      pointer-events: none;
-    }
-
-    .book-aside-arrow::before,
-    .book-aside-arrow::after {
-      position: absolute;
-      content: "";
-    }
-
-    .book-aside-arrow::before {
-      inset: .28rem .28rem 0 .4rem;
-      border-top: 1.5px solid;
-      border-right: 1.5px solid;
-      border-top-right-radius: 100%;
-      transform: rotate(12deg);
-    }
-
-    .book-aside-arrow::after {
-      top: .08rem;
-      left: .34rem;
-      width: .49rem;
-      height: .49rem;
-      border-top: 1.5px solid;
-      border-left: 1.5px solid;
-      transform: rotate(-33deg);
-    }
-
-    @container (min-width: 31rem) {
-      .featured-with-note {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) max-content;
-        grid-template-areas: "caption note" "books note";
-        column-gap: clamp(.85rem, 3cqi, 1.5rem);
-        align-items: start;
-      }
-
-      .featured-with-note .featured-caption { grid-area: caption; }
-      .featured-with-note .featured-books { grid-area: books; }
-
-      .featured-with-note .book-aside {
-        grid-area: note;
-        margin-top: .7rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .book-aside.is-in-view { animation: book-aside-float 3.6s ease-in-out; }
-
-      @keyframes book-aside-float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-3px); }
-      }
-    }
-  </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -135,7 +51,7 @@
             <img class="hero-book-photo current-book-frame" src="assets/timosha-catalog-1.webp" width="1440" height="900" fetchpriority="high" alt="">
           </button>
         </div>
-        <figcaption class="featured-with-note">
+        <figcaption>
           <div class="featured-caption">
             <div aria-live="polite">
               <span id="featured-title" class="tone-timosha"><strong>Тимоша и папа</strong> <em>в Стране Больших Колёс</em></span>
@@ -151,11 +67,6 @@
             <button class="featured-choice" type="button" data-featured-book="anfisa" aria-pressed="false">Анфиса</button>
             <button class="featured-choice" type="button" data-featured-book="alice" aria-pressed="false">Алиса</button>
           </div>
-          <p class="book-aside">
-            <span class="book-aside-arrow" aria-hidden="true"></span>
-            В сказку можно взять даже <strong>любимую игрушку</strong>.
-            <span class="book-aside-subtitle">А ещё знакомый двор, собаку или смешную фразу, которую у вас дома знают все.</span>
-          </p>
         </figcaption>
       </figure>
 
@@ -317,17 +228,5 @@
       <a class="inline-action viewer-contact" id="viewer-contact" href="#contact">Обсудить свою книгу <span class="arrow diagonal" aria-hidden="true"></span></a>
     </div>
   </dialog>
-  <script>
-    const bookAside = document.querySelector(".book-aside");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        bookAside.classList.add("is-in-view");
-        observer.disconnect();
-      }, { threshold: .6 });
-      observer.observe(bookAside);
-    }
-  </script>
 </body>
 </html>
